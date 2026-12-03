@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.FileProviders;
 using RevisionFinDeSession.Data;
 using RevisionFinDeSession.Models;
 
@@ -53,6 +54,23 @@ namespace RevisionFinDeSession.Controllers
         }
 
         // TODO: Ajouter une méthode Complete pour marquer une tâche comme complétée et retourner un JsonResult
+        public IActionResult Complete(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+            var task= _context.MyTasks.Find(id);
+            if (task == null)
+            {
+                return NotFound();
+            }
+            task.CompletionDate = DateTime.Today;
+            _context.SaveChanges();
+
+
+            return Json(task.CompletionDate);
+        }
         
         // TODO: Ajouter une méthode Delete pour supprimer une tâche
         
