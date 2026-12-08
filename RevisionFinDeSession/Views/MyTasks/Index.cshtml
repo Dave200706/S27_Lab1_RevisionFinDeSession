@@ -25,13 +25,26 @@
 
                 $btn.replaceWith("<strong>"+ dateCompletion+"</strong>");
             }).fail(function(){
-                alert("Une erruer est survenu lors de la completion de la tâche")
-            })
+                alert("Une erruer est survenu lors de la completion de la tâche");
+            });
        });
 
         // TODO: Ajouter un appel AJAX de type get pour effacer une tâche lorsque l'on clique sur le bouton Delete
         // Note: Il faut également retirer le <tr> de la table
         // Note: maintenant que l'on retire un élément, il faudrait mettre à jour notre alternance de couleur pour nos lignes!
+        $(document).on('click','.delete', function(){
+            const $btn = $(this);
+            const deleteID = $btn.attr('taskId');
+            const $row = $btn.closest("tr");
+            const $tbody = $row.parent();
+
+            $.get("/MyTasks/Delete/"+deleteID, function(reponse){
+                $row.remove();
+                updateRowAlternation($tbody);
+            }).fail(function(){
+                alert("Une erreur est survenu lors de la completion de la tâche");
+            });
+        });
 
      
     </script>
