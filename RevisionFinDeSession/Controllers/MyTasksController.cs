@@ -76,16 +76,8 @@ namespace RevisionFinDeSession.Controllers
         // TODO: Ajouter une méthode Delete pour supprimer une tâche
         public async Task<IActionResult> Delete(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
-            var task = await _context.MyTasks.FirstOrDefaultAsync(m => m.Id == id);
-            if(task == null)
-            {
-                return NotFound();
-            }
-            return View(task);
+            
+            return Ok();
         }
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
