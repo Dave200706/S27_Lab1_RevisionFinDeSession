@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage.Json;
 using Microsoft.Extensions.FileProviders;
 using RevisionFinDeSession.Data;
 using RevisionFinDeSession.Models;
@@ -79,7 +80,24 @@ namespace RevisionFinDeSession.Controllers
             {
                 return NotFound();
             }
-            var task = await _context.MyTasks
+            var task = await _context.MyTasks.FirstOrDefaultAsync(m => m.Id == id);
+            if(task == null)
+            {
+                return NotFound();
+            }
+            return View(task);
+        }
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult>  DeleteConfirmed(int id)
+        {
+            var task = await _context.MyTasks.FindAsync(id);
+            if(task != null)
+            {
+                _context.MyTasks.Remove(task);
+            }
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Ok));
         }
         
         
