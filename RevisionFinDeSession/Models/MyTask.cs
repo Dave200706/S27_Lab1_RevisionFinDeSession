@@ -9,13 +9,19 @@ namespace RevisionFinDeSession.Models
     {
         [Key]
         public int Id { get; set; }
-        [StringLength(64, MinimumLength =4)]
+        [Display(Name="TaskName")]
+        [Required(ErrorMessage ="TaskNameRequired")]
+        [StringLength(64, MinimumLength =4, ErrorMessage ="TaskNameLength")]
         public string Name { get; set; }
-        [MinLength(10)]
-        [MaxLength(1024)]
+        [Display(Name = "Comments")]
+        [Required(ErrorMessage ="CommentsRequired")]
+        [MinLength(10, ErrorMessage ="CommentsMinLength")]
+        [MaxLength(1024, ErrorMessage ="CommentsMaxLength")]
         public string Comments { get; set; }
+        [Display(Name="CompletionDate")]
         public DateTime? CompletionDate { get; set; }
         [ForeignKey("ProjectId")]
+        [Display(Name="Project")]
         public int ProjectId { get; set; }
         [ValidateNever]
         public Project Project { get; set; }

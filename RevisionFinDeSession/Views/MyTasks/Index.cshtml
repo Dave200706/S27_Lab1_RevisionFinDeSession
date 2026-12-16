@@ -1,7 +1,7 @@
 ﻿@model IEnumerable<RevisionFinDeSession.Models.MyTask>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = Locals["Index"];
 }
 
 @section Scripts{
@@ -50,26 +50,25 @@
     </script>
 }
 
-<h1>Index</h1>
+h1>Index</h1>
 
 <p>
-    <a asp-action="Create">@Locals["Create New"]</a>
+    <a asp-action="Create">@Locals["Create"]</a>
 </p>
 <table class="table">
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.Name)
+                @Locals["Name"]
             </th>
             <th>
-                @Locals["IsDone"]
+                @Locals["IsDonne"]
             </th>
             <!-- TODO: Ajouter une colonne pour afficher le nom du projet -->
             <th>
-                @Html.DisplayNameFor(model=>model.Project.Name)
+                @Locals["Name"]
             </th>
-           
-            <th>Actions</th>
+            <th>@Locals["Action"]</th>
         </tr>
     </thead>
     <tbody>
@@ -83,7 +82,7 @@
                     @if (item.CompletionDate != null)
                     {
                         <b>@item.CompletionDate?.ToShortDateString()</b>
-                        
+
                     }
                     else
                     {
@@ -91,11 +90,10 @@
                     }
 
                 </td>
-                <!-- TODO: Ajouter une colonne pour afficher le nom du projet -->
                 <td>
-                    @Html.DisplayFor(modelItem => item.Project.Name)
+                    @(item.Project != null ? item.Project.Name : "Aucun projet")
                 </td>
-                
+                <!-- TODO: Ajouter une colonne pour afficher le nom du projet -->
                 <td>
                     <button type="button" class="btn btn-primary details" taskId="@item.Id">@Locals["Details"]</button>
                     <button type="button" class="btn btn-danger delete" taskId="@item.Id">@Locals["Delete"]</button>

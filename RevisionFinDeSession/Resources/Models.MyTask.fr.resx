@@ -121,12 +121,33 @@
     <value>Commentaires</value>
   </data>
   <data name="CompletionDate" xml:space="preserve">
-    <value>Complétée le</value>
+    <value>Date de complétion</value>
   </data>
-  <data name="Name" xml:space="preserve">
-    <value>Nom</value>
+  <data name="TaskName" xml:space="preserve">
+    <value>Nom de la tâche</value>
   </data>
   <data name="Project" xml:space="preserve">
     <value>Projet</value>
+  </data>
+  <data name="RangeValidation" xml:space="preserve">
+    <value>Le {0} doit être entre {1} et {2}</value>
+  </data>
+  <data name="Required" xml:space="preserve">
+    <value>Le champ {0} est requis</value>
+  </data>
+  <data name="TaskNameRequired" xml:space="preserve">
+    <value>Le nom de la tâche est obligatoire</value>
+  </data>
+  <data name="CommentsRequired" xml:space="preserve">
+    <value>Les commentaires sont obligatoire</value>
+  </data>
+  <data name="TaskNameLength" xml:space="preserve">
+    <value>Le nom doit être contenir entre {2} et {1} caractère</value>
+  </data>
+  <data name="CommentsMinLength" xml:space="preserve">
+    <value>Les commentaires doivent contenir au moins {1} caractères</value>
+  </data>
+  <data name="CommentsMaxLength" xml:space="preserve">
+    <value>Les commentaires ne peuvent pas dépasser {1} caractère</value>
   </data>
 </root>
